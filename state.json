@@ -31,21 +31,6 @@
         "uploadedDate": "2026-06-30T05:48:07-07:00"
       }
     },
-    "6834033730": {
-      "name": "Nimble",
-      "group": "internal",
-      "live": {
-        "version": "1.1",
-        "build": "3"
-      },
-      "pending": null,
-      "testflight": {
-        "version": "1.1",
-        "build": "3",
-        "state": "VALID",
-        "uploadedDate": "2026-11-26T05:01:53-08:00"
-      }
-    },
     "6499463714": {
       "name": "Parkeur",
       "group": "internal",
@@ -59,6 +44,21 @@
         "build": "271",
         "state": "VALID",
         "uploadedDate": "2026-11-26T08:59:55-08:00"
+      }
+    },
+    "6834033730": {
+      "name": "Nimble",
+      "group": "internal",
+      "live": {
+        "version": "1.1",
+        "build": "3"
+      },
+      "pending": null,
+      "testflight": {
+        "version": "1.1",
+        "build": "3",
+        "state": "VALID",
+        "uploadedDate": "2026-11-26T05:01:53-08:00"
       }
     },
     "6833487577": {
