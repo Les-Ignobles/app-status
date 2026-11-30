@@ -75,6 +75,22 @@ export function summarize(versions) {
   };
 }
 
+/**
+ * Apps externes : l'App Store public (itunes.apple.com/lookup) répond via des
+ * serveurs de cache pas toujours à jour, et alterne entre deux versions
+ * (ex. 1.0.91 / 1.0.92 d'un passage à l'autre). La version en ligne d'une app
+ * externe ne peut donc qu'avancer : une version plus ancienne que la dernière
+ * connue est ignorée.
+ */
+export function keepNewestExternal(previous, current) {
+  for (const [id, now] of Object.entries(current)) {
+    const before = previous[id];
+    if (now.group !== 'external' || !before?.live?.version || !now.live?.version) continue;
+    if (compareVersions(now.live.version, before.live.version) < 0) now.live = before.live;
+  }
+  return current;
+}
+
 /** Clé comparable d'un état d'app : ce qui, s'il change, mérite un message. */
 function key(s) {
   return JSON.stringify([s?.live?.version ?? null, s?.pending?.version ?? null, s?.pending?.state ?? null]);

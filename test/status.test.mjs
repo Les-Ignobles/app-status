@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildBoardMessage, buildChangeMessage, diff, summarize, boardLine, boardLines } from '../src/status.mjs';
+import { buildBoardMessage, buildChangeMessage, diff, keepNewestExternal, summarize, boardLine, boardLines } from '../src/status.mjs';
 
 const v = (version, state, createdDate, build = null) => ({ version, state, createdDate, build });
 
@@ -131,4 +131,14 @@ test('tableau : colonne TestFlight si plus récente que l\'App Store', () => {
 test('TestFlight : « 1.0.0 » n\'est pas plus récente que « 1.0 » en ligne', () => {
   const [line] = boardLines([{ ...app('Le temps merde', { version: '1.0' }, null), testflight: tf('1.0.0', '39', 'VALID') }]);
   assert.doesNotMatch(line, /TF/);
+});
+
+test('app externe : le cache App Store qui repasse à une version plus ancienne ne déclenche rien', () => {
+  const ext = (version) => ({ 'ext:1': { name: 'Fitness Camp', group: 'external', live: { version, build: null }, pending: null } });
+  const previous = ext('1.0.92');
+  const current = keepNewestExternal(previous, ext('1.0.91'));
+  assert.equal(current['ext:1'].live.version, '1.0.92');
+  assert.deepEqual(diff(previous, current), []);
+  // Une vraie nouvelle version passe toujours.
+  assert.equal(diff(previous, keepNewestExternal(previous, ext('1.0.93'))).length, 1);
 });

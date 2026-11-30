@@ -9,7 +9,7 @@
 
 import { createPrivateKey, sign } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { buildBoardMessage, buildChangeMessage, diff, summarize } from './status.mjs';
+import { buildBoardMessage, buildChangeMessage, diff, keepNewestExternal, summarize } from './status.mjs';
 
 const STATE_FILE = new URL('../state.json', import.meta.url);
 // Noms courts, groupes, apps externes et exclusions (cf. apps.json).
@@ -138,6 +138,7 @@ const firstRun = !existsSync(STATE_FILE);
 const saved = firstRun ? {} : JSON.parse(readFileSync(STATE_FILE, 'utf8'));
 const previous = saved.apps ?? (saved.boardMessageId === undefined ? saved : {});
 let boardMessageId = saved.boardMessageId ?? null;
+keepNewestExternal(previous, current);
 const save = (apps) =>
   writeFileSync(STATE_FILE, JSON.stringify({ boardMessageId, apps }, null, 2) + '\n');
 
