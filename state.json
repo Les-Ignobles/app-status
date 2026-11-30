@@ -31,6 +31,21 @@
         "uploadedDate": "2026-06-30T05:48:07-07:00"
       }
     },
+    "6499463714": {
+      "name": "Parkeur",
+      "group": "internal",
+      "live": {
+        "version": "1.1.54",
+        "build": "271"
+      },
+      "pending": null,
+      "testflight": {
+        "version": "1.1.54",
+        "build": "271",
+        "state": "VALID",
+        "uploadedDate": "2026-11-26T08:59:55-08:00"
+      }
+    },
     "6834004864": {
       "name": "La Taupe",
       "group": "internal",
@@ -80,21 +95,6 @@
         "build": "2",
         "state": "VALID",
         "uploadedDate": "2026-11-10T13:01:21-08:00"
-      }
-    },
-    "6499463714": {
-      "name": "Parkeur",
-      "group": "internal",
-      "live": {
-        "version": "1.1.54",
-        "build": "271"
-      },
-      "pending": null,
-      "testflight": {
-        "version": "1.1.54",
-        "build": "271",
-        "state": "VALID",
-        "uploadedDate": "2026-11-26T08:59:55-08:00"
       }
     },
     "6834033730": {
