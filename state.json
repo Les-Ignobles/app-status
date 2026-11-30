@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1577007711579807815",
+  "boardMessageId": "1577073152226361477",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -29,6 +29,22 @@
         "build": "39",
         "state": "VALID",
         "uploadedDate": "2026-06-30T05:48:07-07:00"
+      }
+    },
+    "6830607158": {
+      "name": "Kut",
+      "group": "internal",
+      "live": null,
+      "pending": {
+        "version": "1.0",
+        "build": "27",
+        "state": "IN_REVIEW"
+      },
+      "testflight": {
+        "version": "1.0",
+        "build": "28",
+        "state": "VALID",
+        "uploadedDate": "2026-11-20T08:16:16-08:00"
       }
     },
     "6833013103": {
@@ -129,22 +145,6 @@
         "build": "80",
         "state": "VALID",
         "uploadedDate": "2026-06-25T13:04:04-07:00"
-      }
-    },
-    "6830607158": {
-      "name": "Kut",
-      "group": "internal",
-      "live": null,
-      "pending": {
-        "version": "1.0",
-        "build": "27",
-        "state": "WAITING_FOR_REVIEW"
-      },
-      "testflight": {
-        "version": "1.0",
-        "build": "28",
-        "state": "VALID",
-        "uploadedDate": "2026-11-20T08:16:16-08:00"
       }
     },
     "6451420553": {
