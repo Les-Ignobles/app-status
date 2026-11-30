@@ -31,6 +31,22 @@
         "uploadedDate": "2026-06-30T05:48:07-07:00"
       }
     },
+    "6833013103": {
+      "name": "Scanner Pop",
+      "group": "internal",
+      "live": null,
+      "pending": {
+        "version": "1.0",
+        "build": "2",
+        "state": "REJECTED"
+      },
+      "testflight": {
+        "version": "1.1",
+        "build": "1",
+        "state": "VALID",
+        "uploadedDate": "2026-11-30T08:18:59-08:00"
+      }
+    },
     "6834004864": {
       "name": "La Taupe",
       "group": "internal",
@@ -48,22 +64,6 @@
         "build": "7",
         "state": "VALID",
         "uploadedDate": "2026-11-30T03:36:43-08:00"
-      }
-    },
-    "6833013103": {
-      "name": "Scanner Pop",
-      "group": "internal",
-      "live": null,
-      "pending": {
-        "version": "1.0",
-        "build": "2",
-        "state": "REJECTED"
-      },
-      "testflight": {
-        "version": "1.1",
-        "build": "1",
-        "state": "VALID",
-        "uploadedDate": "2026-11-30T08:18:59-08:00"
       }
     },
     "6833487577": {
