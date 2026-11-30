@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1576996483058634893",
+  "boardMessageId": "1577002728951914608",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -29,6 +29,25 @@
         "build": "39",
         "state": "VALID",
         "uploadedDate": "2026-06-30T05:48:07-07:00"
+      }
+    },
+    "6834004864": {
+      "name": "La Taupe",
+      "group": "internal",
+      "live": {
+        "version": "1.0.1",
+        "build": "6"
+      },
+      "pending": {
+        "version": "1.0.2",
+        "build": "7",
+        "state": "IN_REVIEW"
+      },
+      "testflight": {
+        "version": "1.0.2",
+        "build": "7",
+        "state": "VALID",
+        "uploadedDate": "2026-11-30T03:36:43-08:00"
       }
     },
     "6833013103": {
@@ -76,25 +95,6 @@
         "build": "271",
         "state": "VALID",
         "uploadedDate": "2026-11-26T08:59:55-08:00"
-      }
-    },
-    "6834004864": {
-      "name": "La Taupe",
-      "group": "internal",
-      "live": {
-        "version": "1.0.1",
-        "build": "6"
-      },
-      "pending": {
-        "version": "1.0.2",
-        "build": "7",
-        "state": "WAITING_FOR_REVIEW"
-      },
-      "testflight": {
-        "version": "1.0.2",
-        "build": "7",
-        "state": "VALID",
-        "uploadedDate": "2026-11-30T03:36:43-08:00"
       }
     },
     "6834033730": {
