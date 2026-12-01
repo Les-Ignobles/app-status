@@ -31,6 +31,25 @@
         "uploadedDate": "2026-06-30T05:48:07-07:00"
       }
     },
+    "6757807442": {
+      "name": "DOZ",
+      "group": "internal",
+      "live": {
+        "version": "1.0.16",
+        "build": "79"
+      },
+      "pending": {
+        "version": "1.0.17",
+        "build": "81",
+        "state": "PREPARE_FOR_SUBMISSION"
+      },
+      "testflight": {
+        "version": "1.0.17",
+        "build": "81",
+        "state": "VALID",
+        "uploadedDate": "2026-12-01T07:46:17-08:00"
+      }
+    },
     "6833013103": {
       "name": "Scanner Pop",
       "group": "internal",
@@ -60,25 +79,6 @@
         "build": "7",
         "state": "VALID",
         "uploadedDate": "2026-11-30T03:36:43-08:00"
-      }
-    },
-    "6757807442": {
-      "name": "DOZ",
-      "group": "internal",
-      "live": {
-        "version": "1.0.16",
-        "build": "79"
-      },
-      "pending": {
-        "version": "1.0.17",
-        "build": "81",
-        "state": "PREPARE_FOR_SUBMISSION"
-      },
-      "testflight": {
-        "version": "1.0.17",
-        "build": "81",
-        "state": "VALID",
-        "uploadedDate": "2026-12-01T07:46:17-08:00"
       }
     },
     "6833487577": {
