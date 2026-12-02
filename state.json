@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1577649440842580023",
+  "boardMessageId": "1577697309213462570",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -31,6 +31,25 @@
         "uploadedDate": "2026-06-30T05:48:07-07:00"
       }
     },
+    "6757807442": {
+      "name": "DOZ",
+      "group": "internal",
+      "live": {
+        "version": "1.0.16",
+        "build": "79"
+      },
+      "pending": {
+        "version": "1.0.17",
+        "build": "82",
+        "state": "IN_REVIEW"
+      },
+      "testflight": {
+        "version": "1.0.17",
+        "build": "82",
+        "state": "VALID",
+        "uploadedDate": "2026-12-01T12:56:41-08:00"
+      }
+    },
     "6499463714": {
       "name": "Parkeur",
       "group": "internal",
@@ -60,25 +79,6 @@
         "build": "7",
         "state": "VALID",
         "uploadedDate": "2026-12-02T00:43:13-08:00"
-      }
-    },
-    "6757807442": {
-      "name": "DOZ",
-      "group": "internal",
-      "live": {
-        "version": "1.0.16",
-        "build": "79"
-      },
-      "pending": {
-        "version": "1.0.17",
-        "build": "82",
-        "state": "WAITING_FOR_REVIEW"
-      },
-      "testflight": {
-        "version": "1.0.17",
-        "build": "82",
-        "state": "VALID",
-        "uploadedDate": "2026-12-01T12:56:41-08:00"
       }
     },
     "6834004864": {
