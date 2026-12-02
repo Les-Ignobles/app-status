@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1577440598686695539",
+  "boardMessageId": "1577566401810661387",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -209,7 +209,7 @@
       "name": "Pol",
       "group": "external",
       "live": {
-        "version": "2.23.5",
+        "version": "2.23.6",
         "build": null
       },
       "pending": null
