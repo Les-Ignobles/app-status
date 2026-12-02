@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1577722432322805861",
+  "boardMessageId": "1577724945600094229",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -35,14 +35,10 @@
       "name": "DOZ",
       "group": "internal",
       "live": {
-        "version": "1.0.16",
-        "build": "79"
-      },
-      "pending": {
         "version": "1.0.17",
-        "build": "82",
-        "state": "PENDING_DEVELOPER_RELEASE"
+        "build": "82"
       },
+      "pending": null,
       "testflight": {
         "version": "1.0.17",
         "build": "82",
