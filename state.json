@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1578422083048837202",
+  "boardMessageId": "1578430945063608452",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -73,7 +73,7 @@
       "pending": {
         "version": "1.2",
         "build": "2",
-        "state": "WAITING_FOR_REVIEW"
+        "state": "IN_REVIEW"
       },
       "testflight": {
         "version": "1.2",
