@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1578043347669483564",
+  "boardMessageId": "1578250909157302273",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -29,6 +29,22 @@
         "build": "39",
         "state": "VALID",
         "uploadedDate": "2026-06-30T05:48:07-07:00"
+      }
+    },
+    "6833013103": {
+      "name": "Scanner Pop",
+      "group": "internal",
+      "live": null,
+      "pending": {
+        "version": "1.1",
+        "build": "7",
+        "state": "IN_REVIEW"
+      },
+      "testflight": {
+        "version": "1.1",
+        "build": "7",
+        "state": "VALID",
+        "uploadedDate": "2026-12-02T00:43:13-08:00"
       }
     },
     "6499463714": {
@@ -94,22 +110,6 @@
         "build": "83",
         "state": "VALID",
         "uploadedDate": "2026-12-02T13:36:51-08:00"
-      }
-    },
-    "6833013103": {
-      "name": "Scanner Pop",
-      "group": "internal",
-      "live": null,
-      "pending": {
-        "version": "1.1",
-        "build": "7",
-        "state": "WAITING_FOR_REVIEW"
-      },
-      "testflight": {
-        "version": "1.1",
-        "build": "7",
-        "state": "VALID",
-        "uploadedDate": "2026-12-02T00:43:13-08:00"
       }
     },
     "6834004864": {
