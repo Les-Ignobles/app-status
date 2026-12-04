@@ -31,6 +31,22 @@
         "uploadedDate": "2026-06-30T05:48:07-07:00"
       }
     },
+    "6833487577": {
+      "name": "GetUp",
+      "group": "internal",
+      "live": null,
+      "pending": {
+        "version": "1.0",
+        "build": "11",
+        "state": "REJECTED"
+      },
+      "testflight": {
+        "version": "1.0",
+        "build": "11",
+        "state": "VALID",
+        "uploadedDate": "2026-12-01T06:49:39-08:00"
+      }
+    },
     "6833013103": {
       "name": "Scanner Pop",
       "group": "internal",
@@ -79,22 +95,6 @@
         "build": "275",
         "state": "VALID",
         "uploadedDate": "2026-12-03T05:33:16-08:00"
-      }
-    },
-    "6833487577": {
-      "name": "GetUp",
-      "group": "internal",
-      "live": null,
-      "pending": {
-        "version": "1.0",
-        "build": "11",
-        "state": "REJECTED"
-      },
-      "testflight": {
-        "version": "1.0",
-        "build": "11",
-        "state": "VALID",
-        "uploadedDate": "2026-12-01T06:49:39-08:00"
       }
     },
     "6757807442": {
