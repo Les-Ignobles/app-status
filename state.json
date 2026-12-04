@@ -31,6 +31,25 @@
         "uploadedDate": "2026-06-30T05:48:07-07:00"
       }
     },
+    "6834033730": {
+      "name": "Nimble",
+      "group": "internal",
+      "live": {
+        "version": "1.1",
+        "build": "3"
+      },
+      "pending": {
+        "version": "1.2",
+        "build": "2",
+        "state": "PREPARE_FOR_SUBMISSION"
+      },
+      "testflight": {
+        "version": "1.2",
+        "build": "2",
+        "state": "VALID",
+        "uploadedDate": "2026-12-03T03:21:53-08:00"
+      }
+    },
     "6833013103": {
       "name": "Scanner Pop",
       "group": "internal",
@@ -60,25 +79,6 @@
         "build": "275",
         "state": "VALID",
         "uploadedDate": "2026-12-03T05:33:16-08:00"
-      }
-    },
-    "6834033730": {
-      "name": "Nimble",
-      "group": "internal",
-      "live": {
-        "version": "1.1",
-        "build": "3"
-      },
-      "pending": {
-        "version": "1.2",
-        "build": null,
-        "state": "PREPARE_FOR_SUBMISSION"
-      },
-      "testflight": {
-        "version": "1.2",
-        "build": "2",
-        "state": "VALID",
-        "uploadedDate": "2026-12-03T03:21:53-08:00"
       }
     },
     "6833487577": {
