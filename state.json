@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1582190649917046820",
+  "boardMessageId": "1582200958535082069",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -35,14 +35,10 @@
       "name": "Nimble",
       "group": "internal",
       "live": {
-        "version": "1.0.3",
-        "build": "2"
-      },
-      "pending": {
         "version": "1.4",
-        "build": "3",
-        "state": "IN_REVIEW"
+        "build": "3"
       },
+      "pending": null,
       "testflight": {
         "version": "1.4",
         "build": "3",
