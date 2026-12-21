@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1584598994477260903",
+  "boardMessageId": "1584663163461439550",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -29,6 +29,21 @@
         "build": "39",
         "state": "VALID",
         "uploadedDate": "2026-06-30T05:48:07-07:00"
+      }
+    },
+    "6451420553": {
+      "name": "Boomium",
+      "group": "internal",
+      "live": {
+        "version": "1.0.14",
+        "build": "38"
+      },
+      "pending": null,
+      "testflight": {
+        "version": "2.0.0",
+        "build": "39",
+        "state": "VALID",
+        "uploadedDate": "2026-12-21T12:02:40-08:00"
       }
     },
     "6834033730": {
@@ -67,21 +82,6 @@
         "build": "275",
         "state": "VALID",
         "uploadedDate": "2026-12-03T05:33:16-08:00"
-      }
-    },
-    "6451420553": {
-      "name": "Boomium",
-      "group": "internal",
-      "live": {
-        "version": "1.0.14",
-        "build": "38"
-      },
-      "pending": null,
-      "testflight": {
-        "version": "1.0.14",
-        "build": "38",
-        "state": "VALID",
-        "uploadedDate": "2026-11-18T07:55:53-08:00"
       }
     },
     "6833487577": {
