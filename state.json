@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1585356702994268394",
+  "boardMessageId": "1585359014601039953",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -35,14 +35,10 @@
       "name": "Boomium",
       "group": "internal",
       "live": {
-        "version": "1.0.14",
-        "build": "38"
-      },
-      "pending": {
         "version": "2.0.0",
-        "build": "46",
-        "state": "PENDING_DEVELOPER_RELEASE"
+        "build": "46"
       },
+      "pending": null,
       "testflight": {
         "version": "2.0.0",
         "build": "46",
