@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1585345350196269077",
+  "boardMessageId": "1585355267988525098",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -200,7 +200,7 @@
       "name": "Fitness Camp",
       "group": "external",
       "live": {
-        "version": "1.0.97",
+        "version": "1.0.98",
         "build": null
       },
       "pending": null
