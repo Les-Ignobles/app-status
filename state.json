@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1585654705692876882",
+  "boardMessageId": "1585663528268865610",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -31,6 +31,22 @@
         "uploadedDate": "2026-06-30T05:48:07-07:00"
       }
     },
+    "6851670039": {
+      "name": "Duel Night: Jeu de soirée",
+      "group": "internal",
+      "live": null,
+      "pending": {
+        "version": "1.0",
+        "build": null,
+        "state": "PREPARE_FOR_SUBMISSION"
+      },
+      "testflight": {
+        "version": "1.0.0",
+        "build": "1",
+        "state": "VALID",
+        "uploadedDate": "2026-12-24T06:17:56-08:00"
+      }
+    },
     "6834004864": {
       "name": "La Taupe",
       "group": "internal",
@@ -45,17 +61,6 @@
         "state": "VALID",
         "uploadedDate": "2026-12-24T05:40:16-08:00"
       }
-    },
-    "6851670039": {
-      "name": "Duel Night: Jeu de soirée",
-      "group": "internal",
-      "live": null,
-      "pending": {
-        "version": "1.0",
-        "build": null,
-        "state": "PREPARE_FOR_SUBMISSION"
-      },
-      "testflight": null
     },
     "6833013103": {
       "name": "Scanner Pop",
