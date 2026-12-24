@@ -31,6 +31,17 @@
         "uploadedDate": "2026-06-30T05:48:07-07:00"
       }
     },
+    "6851670039": {
+      "name": "Duel Night: Jeu de soirée",
+      "group": "internal",
+      "live": null,
+      "pending": {
+        "version": "1.0",
+        "build": null,
+        "state": "PREPARE_FOR_SUBMISSION"
+      },
+      "testflight": null
+    },
     "6833013103": {
       "name": "Scanner Pop",
       "group": "internal",
