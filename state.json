@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1587534662291693609",
+  "boardMessageId": "1587542104895135928",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -35,14 +35,10 @@
       "name": "Boomium",
       "group": "internal",
       "live": {
-        "version": "2.1.0",
-        "build": "48"
-      },
-      "pending": {
         "version": "2.2.0",
-        "build": "50",
-        "state": "PENDING_DEVELOPER_RELEASE"
+        "build": "50"
       },
+      "pending": null,
       "testflight": {
         "version": "2.3.0",
         "build": "51",
@@ -215,11 +211,7 @@
     "ext:6737475990": {
       "name": "Fitness Camp",
       "group": "external",
-      "live": {
-        "version": "1.0.99",
-        "build": null
-      },
-      "pending": null
+      "sealed": "Z/EbwDKg9Znq4Y7XfFHky18rFNm3WFaiP/J5qfMEA9QqS3izVXK2rzg5Fb2dck2v9tXysiLLQOtR9RET2StlFr2tXpADaVKXOeZh6JhKBcYsBf42i6EbReNTd/sWNth5yLcMHDgb4LZ4JKgsgYSPs0JXpBYcpK2k02Y4RbQ36Fkfg0pEZTrvi0hMeJCIs/jxfDAwLR/ODRYxaa8qGhvMzN2R25xij2iT6Y6lCk5iRAF3v2ZZWiWuyv1XN+kE9LPjP+AhfLk0aYNeBDjAJVpvQBMagTHuUOHQm+ow/9N/bkX21YqLQZLQQ5ANl9kES6Gn4estxg9XqwUBv20brNZDvy1DPsMg1touUVS+rK+JvgEHjgjFYuBMC2X2hpYwkW6h1fVCwr4W6MtI1YTnTzR4iTf5xHJKGJT8EuAJlpTl/vqYnSknKQOX64UNaDzeUYf9iHErPAEIWSFPzPrIwVWPSmdnNDmCfRMNSF1bGLCLOxtHeY/2/9OZzqRaV5Jp2EUh0DZ8Xq70Rh0aS4rkPUAvbD59UDkWaHySULOa1wD2RiAND3ouQ+tm4ZzNeESBTYs07ZWW9NMw5ce5Yea9BGIWZVTJIRF+yS909t/mr2JLBNXPCIqQ4jr7EbOJs+BXkKdLWTjt4st/XMkfftgOE1PpIZOFkxyU/G5en9lSGGcqG0obhfOMCnqUQd86fo3iV5meko4vPaaKvLNoUIz4"
     },
     "ext:6447811237": {
       "name": "Pol",
