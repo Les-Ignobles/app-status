@@ -40,6 +40,12 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          BASTA_ASC_ISSUER_ID: ${{ secrets.BASTA_ASC_ISSUER_ID }}
+          BASTA_ASC_KEY_ID: ${{ secrets.BASTA_ASC_KEY_ID }}
+          BASTA_ASC_PRIVATE_KEY: ${{ secrets.BASTA_ASC_PRIVATE_KEY }}
+          FITNESS_ASC_ISSUER_ID: ${{ secrets.FITNESS_ASC_ISSUER_ID }}
+          FITNESS_ASC_KEY_ID: ${{ secrets.FITNESS_ASC_KEY_ID }}
+          FITNESS_ASC_PRIVATE_KEY: ${{ secrets.FITNESS_ASC_PRIVATE_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           IGNORED_APPS: ${{ vars.IGNORED_APPS }}
           IGNORED_BUNDLE_IDS: ${{ vars.IGNORED_BUNDLE_IDS }}

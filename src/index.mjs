@@ -5,11 +5,25 @@
 // DISCORD_WEBHOOK_URL. Optionnel (variable GitHub) : IGNORED_APPS, apps à ne
 // jamais suivre, séparées par des virgules : bundle id, ou début du nom de
 // l'app (sans tenir compte des majuscules). Ex. « Chat AI, Tourny ».
+// Apps externes avec un `account` dans apps.json : clé App Store Connect de leur
+// compte, dans <ACCOUNT>_ASC_ISSUER_ID, <ACCOUNT>_ASC_KEY_ID et
+// <ACCOUNT>_ASC_PRIVATE_KEY.
 // État précédent : state.json (commité par le workflow).
 
 import { createPrivateKey, sign } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { buildBoardMessage, buildChangeMessage, diff, keepNewestExternal, summarize } from './status.mjs';
+import { getWithRetry } from './http.mjs';
+import { seal, sealKey, unseal } from './seal.mjs';
+import {
+  alignAccess,
+  buildBoardMessage,
+  buildChangeMessage,
+  diff,
+  hasDetails,
+  keepNewestExternal,
+  summarize,
+  withoutAccess,
+} from './status.mjs';
 
 const STATE_FILE = new URL('../state.json', import.meta.url);
 // Noms courts, groupes, apps externes et exclusions (cf. apps.json).
@@ -35,37 +49,45 @@ for (const [name, value] of Object.entries({ ASC_ISSUER_ID, ASC_KEY_ID, ASC_PRIV
 if (!dryRun && !DISCORD_WEBHOOK_URL) throw new Error('Variable manquante : DISCORD_WEBHOOK_URL');
 
 /** Jeton App Store Connect (ES256, 10 min), signé sans dépendance. */
-function ascToken() {
+function ascToken({ issuerId, keyId, privateKey }) {
   const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
   const now = Math.floor(Date.now() / 1000);
-  const unsigned = `${b64({ alg: 'ES256', kid: ASC_KEY_ID, typ: 'JWT' })}.${b64({
-    iss: ASC_ISSUER_ID,
+  const unsigned = `${b64({ alg: 'ES256', kid: keyId, typ: 'JWT' })}.${b64({
+    iss: issuerId,
     iat: now,
     exp: now + 600,
     aud: 'appstoreconnect-v1',
   })}`;
-  const key = createPrivateKey(ASC_PRIVATE_KEY.replace(/\\n/g, '\n'));
+  const key = createPrivateKey(privateKey.replace(/\\n/g, '\n'));
   const signature = sign('sha256', Buffer.from(unsigned), { key, dsaEncoding: 'ieee-p1363' });
   return `${unsigned}.${signature.toString('base64url')}`;
 }
 
-const token = ascToken();
-async function asc(path) {
-  const res = await fetch(`https://api.appstoreconnect.apple.com${path}`, {
-    headers: { Authorization: `Bearer ${token}` },
+/** Lecteur App Store Connect pour un compte. */
+const ascClient = (account) => async (path) => {
+  const res = await getWithRetry(`https://api.appstoreconnect.apple.com${path}`, {
+    headers: () => ({ Authorization: `Bearer ${ascToken(account)}` }),
   });
   if (!res.ok) throw new Error(`App Store Connect ${res.status} sur ${path} : ${await res.text()}`);
   return res.json();
+};
+const asc = ascClient({ issuerId: ASC_ISSUER_ID, keyId: ASC_KEY_ID, privateKey: ASC_PRIVATE_KEY });
+
+/** Clé du compte d'une app externe, ou null si absente ou incomplète. */
+function externalAccount(name) {
+  if (!name) return null;
+  const [issuerId, keyId, privateKey] = ['ISSUER_ID', 'KEY_ID', 'PRIVATE_KEY'].map((k) =>
+    process.env[`${name}_ASC_${k}`]?.trim()
+  );
+  if (issuerId && keyId && privateKey) return { issuerId, keyId, privateKey };
+  console.warn(`::warning::Clé App Store Connect ${name} absente ou incomplète`);
+  return null;
 }
 
-const apps = (await asc('/v1/apps?limit=200&fields[apps]=name,bundleId')).data.filter(
-  (a) => !isIgnored({ id: a.id, ...a.attributes })
-);
-
-const current = {};
-for (const app of apps) {
+/** Version en ligne, version en cours et dernier build TestFlight d'une app. */
+async function readApp(asc, appId) {
   const res = await asc(
-    `/v1/apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10&include=build` +
+    `/v1/apps/${appId}/appStoreVersions?filter[platform]=IOS&limit=10&include=build` +
       '&fields[appStoreVersions]=versionString,appVersionState,appStoreState,createdDate,build&fields[builds]=version'
   );
   const builds = new Map((res.included ?? []).filter((i) => i.type === 'builds').map((b) => [b.id, b.attributes.version]));
@@ -79,15 +101,12 @@ for (const app of apps) {
     .sort((a, b) => (a.createdDate < b.createdDate ? 1 : -1));
   // Dernier build envoyé (TestFlight) : version, numéro, état de traitement.
   const tf = await asc(
-    `/v1/builds?filter[app]=${app.id}&sort=-uploadedDate&limit=1&include=preReleaseVersion` +
+    `/v1/builds?filter[app]=${appId}&sort=-uploadedDate&limit=1&include=preReleaseVersion` +
       '&fields[builds]=version,uploadedDate,processingState,preReleaseVersion&fields[preReleaseVersions]=version'
   );
   const build = tf.data?.[0];
   const preRelease = (tf.included ?? []).find((i) => i.type === 'preReleaseVersions');
-  current[app.id] = {
-    // Nom court d'apps.json, sinon le nom App Store (app pas encore renommée).
-    name: shortNames.get(app.id) ?? app.attributes.name,
-    group: 'internal',
+  return {
     ...summarize(versions),
     testflight: build
       ? {
@@ -100,20 +119,54 @@ for (const app of apps) {
   };
 }
 
-// Apps externes (autres comptes) : version en ligne sur l'App Store public.
+// État précédent : { apps, boardMessageId } (ancien format : les apps seules).
+const firstRun = !existsSync(STATE_FILE);
+const saved = firstRun ? {} : JSON.parse(readFileSync(STATE_FILE, 'utf8'));
+const stateKey = sealKey(ASC_PRIVATE_KEY);
+const previous = Object.fromEntries(
+  Object.entries(saved.apps ?? (saved.boardMessageId === undefined ? saved : {})).flatMap(([id, { sealed, ...app }]) => {
+    if (!sealed) return [[id, app]];
+    const details = unseal(stateKey, id, sealed);
+    // Illisible (clé changée) : comme une app nouvelle, sans message.
+    return details ? [[id, { ...app, ...details }]] : [];
+  })
+);
+let boardMessageId = saved.boardMessageId ?? null;
+
+const apps = (await asc('/v1/apps?limit=200&fields[apps]=name,bundleId')).data.filter(
+  (a) => !isIgnored({ id: a.id, ...a.attributes })
+);
+
+const current = {};
+for (const app of apps) {
+  // Nom court d'apps.json, sinon le nom App Store (app pas encore renommée).
+  const name = shortNames.get(app.id) ?? app.attributes.name;
+  current[app.id] = { name, group: 'internal', ...(await readApp(asc, app.id)) };
+}
+
+// Apps externes (autres comptes) : tous les détails si on a la clé de leur
+// compte, sinon la version en ligne sur l'App Store public. Une erreur ici ne
+// fait jamais échouer le passage. Journaux publics : aucun statut n'y est écrit.
 for (const ext of config.external ?? []) {
-  const res = await fetch(`https://itunes.apple.com/lookup?id=${ext.appStoreId}&country=${ext.country ?? 'fr'}`);
-  const result = res.ok ? (await res.json()).results?.[0] : null;
-  if (!result) {
-    console.warn(`App externe introuvable sur l'App Store : ${ext.name} (${ext.appStoreId})`);
-    continue;
+  const id = `ext:${ext.appStoreId}`;
+  const base = { name: ext.name, group: 'external' };
+  const account = externalAccount(ext.account);
+  if (account) {
+    try {
+      current[id] = { ...base, ...(await readApp(ascClient(account), ext.appStoreId)) };
+      continue;
+    } catch (error) {
+      console.warn(`::warning::${ext.name} : lecture App Store Connect impossible (${error.message.split(' sur ')[0]})`);
+    }
   }
-  current[`ext:${ext.appStoreId}`] = {
-    name: ext.name,
-    group: 'external',
-    live: { version: result.version, build: null },
-    pending: null,
-  };
+  const url = `https://itunes.apple.com/lookup?id=${ext.appStoreId}&country=${ext.country ?? 'fr'}`;
+  const result = await getWithRetry(url)
+    .then(async (res) => (res.ok ? (await res.json()).results?.[0] : null))
+    .catch(() => null);
+  if (!result) console.warn(`App externe introuvable sur l'App Store : ${ext.name} (${ext.appStoreId})`);
+  const live = result ? { version: result.version, build: null } : (previous[id]?.live ?? null);
+  if (!live && !previous[id]) continue;
+  current[id] = { ...base, ...withoutAccess(previous[id], live) };
 }
 
 // --- Discord (webhook) : poster en récupérant l'id, supprimer ses messages.
@@ -133,14 +186,18 @@ async function discordDelete(id) {
 }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// État précédent : { apps, boardMessageId } (ancien format : les apps seules).
-const firstRun = !existsSync(STATE_FILE);
-const saved = firstRun ? {} : JSON.parse(readFileSync(STATE_FILE, 'utf8'));
-const previous = saved.apps ?? (saved.boardMessageId === undefined ? saved : {});
-let boardMessageId = saved.boardMessageId ?? null;
 keepNewestExternal(previous, current);
+/** Apps clientes suivies avec leur clé : détails chiffrés (dépôt public). */
+const publicState = (apps) =>
+  Object.fromEntries(
+    Object.entries(apps).map(([id, app]) => {
+      if (app.group !== 'external' || !hasDetails(app)) return [id, app];
+      const { live, pending, testflight, ...rest } = app;
+      return [id, { ...rest, sealed: seal(stateKey, id, { live, pending, testflight }) }];
+    })
+  );
 const save = (apps) =>
-  writeFileSync(STATE_FILE, JSON.stringify({ boardMessageId, apps }, null, 2) + '\n');
+  writeFileSync(STATE_FILE, JSON.stringify({ boardMessageId, apps: publicState(apps) }, null, 2) + '\n');
 
 if (demo) {
   const id = Object.keys(current).find((k) => current[k].name === 'Parkeur');
@@ -174,13 +231,13 @@ if (demo) {
   process.exit(0);
 }
 
-const changes = diff(previous, current);
-// Nouveau champ suivi (ex. TestFlight) absent de l'état enregistré : on
-// reposte le tableau une fois, sans message par app.
-const schemaChanged = Object.entries(current).some(
-  ([id, app]) => 'testflight' in app && previous[id] && !('testflight' in previous[id])
+const changes = diff(alignAccess(previous, current), current);
+// Détails (TestFlight, review) devenus lisibles, ou plus lisibles : on reposte
+// le tableau une fois, sans message par app.
+const accessChanged = Object.entries(current).some(
+  ([id, app]) => previous[id] && hasDetails(app) !== hasDetails(previous[id])
 );
-if (firstRun || changes.length > 0 || schemaChanged || refresh) {
+if (firstRun || changes.length > 0 || accessChanged || refresh) {
   if (dryRun) {
     for (const c of changes) console.log(JSON.stringify(buildChangeMessage(c), null, 2));
     console.log(JSON.stringify(buildBoardMessage(current), null, 2));

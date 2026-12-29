@@ -23,9 +23,12 @@ Mis à jour à 14:32
   leur **nom court** affiché. Une app du compte absente de la liste apparaît
   avec son nom App Store complet (à ajouter ici pour la renommer).
 - `external` : apps d'autres comptes, par `appStoreId` (l'id dans l'URL
-  `apps.apple.com/.../idXXXX`). Seule la **version en ligne** est connue
-  (App Store public) : message quand une nouvelle version sort. Pour les
-  statuts de review, il faudrait une clé App Store Connect de leur compte.
+  `apps.apple.com/.../idXXXX`). Par défaut, seule la **version en ligne** est
+  connue (App Store public). Avec `account` (ex. `BASTA`) et la clé de leur
+  compte dans les secrets `BASTA_ASC_ISSUER_ID`, `BASTA_ASC_KEY_ID` et
+  `BASTA_ASC_PRIVATE_KEY` (à passer aussi dans `app-status.yml`), elles sont
+  suivies comme les apps internes. Clé illisible plus d'une heure : retour à la
+  version en ligne seule, sans faire échouer le passage.
 - `ignored` : ids ou débuts de nom à ne jamais afficher (la variable GitHub
   `IGNORED_APPS` s'y ajoute).
 
@@ -36,6 +39,7 @@ Mis à jour à 14:32
 | `ASC_ISSUER_ID` | Issuer ID (App Store Connect → Utilisateurs et accès → Intégrations) |
 | `ASC_KEY_ID` | Key ID de la clé d'équipe (rôle « Developer » suffit) |
 | `ASC_PRIVATE_KEY` | contenu du `.p8` |
+| `BASTA_ASC_*`, `FITNESS_ASC_*` | mêmes trois valeurs, pour les comptes de Basta et Fitness Camp |
 | `DISCORD_WEBHOOK_URL` | URL du webhook du salon Discord |
 
 Variable optionnelle `IGNORED_APPS` (onglet Variables) : exclusions en plus
@@ -72,7 +76,10 @@ Réponse attendue : 204.
 Dépôt **public** : minutes GitHub Actions illimitées, d'où un passage toutes
 les 5 min (le minimum de GitHub, qui peut décaler ou sauter des passages).
 Seuls `apps.json` et `state.json` sont visibles (noms et versions, déjà
-publics sur l'App Store) ; les clés restent des secrets. Sans changement
+publics sur l'App Store) ; les clés restent des secrets. Les détails des apps
+clientes (review, TestFlight) sont chiffrés dans `state.json` (champ `sealed`,
+clé dérivée d'`ASC_PRIVATE_KEY`) et jamais écrits dans les journaux, publics
+eux aussi : ne pas lancer `--dry-run` dans GitHub Actions. Sans changement
 pendant 50 jours, le workflow pousse un commit vide pour que GitHub ne
 suspende pas le cron.
 

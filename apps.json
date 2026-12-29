@@ -1,5 +1,5 @@
 {
-  "_doc": "Apps suivies. internal : apps du compte App Store Connect, par id ; name = nom court affiché. external : apps d'autres comptes, version en ligne lue sur l'App Store public (appStoreId = id dans l'URL apps.apple.com/.../idXXXX). ignored : ids ou débuts de nom à ne jamais afficher.",
+  "_doc": "Apps suivies. internal : apps du compte App Store Connect, par id ; name = nom court affiché. external : apps d'autres comptes, version en ligne lue sur l'App Store public (appStoreId = id dans l'URL apps.apple.com/.../idXXXX) ; account = préfixe des secrets GitHub de la clé de leur compte (<ACCOUNT>_ASC_...), pour les statuts de review et TestFlight. ignored : ids ou débuts de nom à ne jamais afficher.",
   "internal": [
     {
       "id": "6470024553",
@@ -65,11 +65,13 @@
   "external": [
     {
       "appStoreId": 6752601333,
-      "name": "Basta"
+      "name": "Basta",
+      "account": "BASTA"
     },
     {
       "appStoreId": 6737475990,
-      "name": "Fitness Camp"
+      "name": "Fitness Camp",
+      "account": "FITNESS"
     },
     {
       "appStoreId": 6447811237,

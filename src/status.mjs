@@ -91,6 +91,43 @@ export function keepNewestExternal(previous, current) {
   return current;
 }
 
+/** Détails App Store Connect connus (sinon : seulement la version en ligne). */
+export const hasDetails = (app) => 'testflight' in app;
+
+/** Au-delà, une app externe illisible n'affiche plus que sa version en ligne. */
+const ACCESS_GRACE_MS = 60 * 60 * 1000;
+
+/**
+ * App externe sans accès à son compte à ce passage. Panne courte : on garde les
+ * derniers détails connus. Après une heure (clé révoquée) : version en ligne
+ * seule. `live` : version lue sur l'App Store public.
+ */
+export function withoutAccess(before, live, now = Date.now()) {
+  if (!before || !hasDetails(before)) return { live, pending: null };
+  const failingSince = before.failingSince ?? new Date(now).toISOString();
+  if (now - Date.parse(failingSince) >= ACCESS_GRACE_MS) return { live, pending: null };
+  const { pending, testflight } = before;
+  const newest = before.live && compareVersions(live?.version ?? '0', before.live.version) <= 0 ? before.live : live;
+  // La version en cours est sortie entre-temps : elle n'est plus en cours.
+  const released = pending && newest && compareVersions(pending.version, newest.version) <= 0;
+  return { live: newest, pending: released ? null : pending, testflight, failingSince };
+}
+
+/**
+ * État précédent à comparer : quand on gagne ou perd l'accès aux détails d'une
+ * app, seule sa version en ligne est comparable. Le reste n'a pas changé, on le
+ * voit (ou ne le voit plus) : pas de message.
+ */
+export function alignAccess(previous, current) {
+  return Object.fromEntries(
+    Object.entries(previous).map(([id, before]) => {
+      const now = current[id];
+      if (!now || hasDetails(before) === hasDetails(now)) return [id, before];
+      return [id, { ...now, live: before.live }];
+    })
+  );
+}
+
 /** Clé comparable d'un état d'app : ce qui, s'il change, mérite un message. */
 function key(s) {
   return JSON.stringify([s?.live?.version ?? null, s?.pending?.version ?? null, s?.pending?.state ?? null]);
