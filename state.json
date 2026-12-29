@@ -1,5 +1,5 @@
 {
-  "boardMessageId": "1587542104895135928",
+  "boardMessageId": "1587543203928609032",
   "apps": {
     "1607986709": {
       "name": "Sheech",
@@ -202,16 +202,12 @@
     "ext:6752601333": {
       "name": "Basta",
       "group": "external",
-      "live": {
-        "version": "1.11.4",
-        "build": null
-      },
-      "pending": null
+      "sealed": "uO1cZS5eB9xOKxBedXhc84zyubGT9CDhXWtst1LGbwHoxx1Vo7FwTlRHQyHQo+roq38myOjIwVE9RMZYvdrfttr6PhEDj9HjT7OvpyGyMsuPF7Bm8L/lJ9F4avOX7W1d+m4dYPau7nA3HD94bDI0PMakX48umxI6Fenuax8ZuzdwxA7roH8jEgFuyK17VFgJPLQCQ26BZNfWDyDx54jcALiNAAVojZFjDSDY7mLGkUJhPNXrwijMluSP/vzkT5N80wWhPxZYTuu7M3fA9YE83jHGAGWU8W+YIssGWeHKpzXNdHbcAnK3G3Y+8Nhqai2hh0G2PnDLTISmIvHuduQrgaLirPRtMTcXw09lpvrwB04wTF17TFO+xp9V4b8MXV2Wr8Vr3XeHs8VYGEeGsmTZq7kH2P0jMzjUh0hMaMWuRQ3grTyrdT69aW6oriYpiewVu9yt9CI3WcVBmZyMrFfp+WoQqcUmQnrhH2DdwtJ/jQR6jugoyzQDGhWuVw9RviZYfp6xfwelAaopDcPhwo0j4uCKAF/6OodbLij1OrZSX2adr49rXfxfnjiEP5HRnrqqzFnfIjd8CnIIZhq5H/8zqXgc82XsjLEFeDCfXeUH9A+exE1xIbfxn61oTvVVbnNlVGrsdkJ83YYFg20LjHIxixZe4wMZJQwX1dJQkVXMUtJNVQahtV9Qr/1CgAXmt0Zq6b6wpGAkBdamL0NF"
     },
     "ext:6737475990": {
       "name": "Fitness Camp",
       "group": "external",
-      "sealed": "Z/EbwDKg9Znq4Y7XfFHky18rFNm3WFaiP/J5qfMEA9QqS3izVXK2rzg5Fb2dck2v9tXysiLLQOtR9RET2StlFr2tXpADaVKXOeZh6JhKBcYsBf42i6EbReNTd/sWNth5yLcMHDgb4LZ4JKgsgYSPs0JXpBYcpK2k02Y4RbQ36Fkfg0pEZTrvi0hMeJCIs/jxfDAwLR/ODRYxaa8qGhvMzN2R25xij2iT6Y6lCk5iRAF3v2ZZWiWuyv1XN+kE9LPjP+AhfLk0aYNeBDjAJVpvQBMagTHuUOHQm+ow/9N/bkX21YqLQZLQQ5ANl9kES6Gn4estxg9XqwUBv20brNZDvy1DPsMg1touUVS+rK+JvgEHjgjFYuBMC2X2hpYwkW6h1fVCwr4W6MtI1YTnTzR4iTf5xHJKGJT8EuAJlpTl/vqYnSknKQOX64UNaDzeUYf9iHErPAEIWSFPzPrIwVWPSmdnNDmCfRMNSF1bGLCLOxtHeY/2/9OZzqRaV5Jp2EUh0DZ8Xq70Rh0aS4rkPUAvbD59UDkWaHySULOa1wD2RiAND3ouQ+tm4ZzNeESBTYs07ZWW9NMw5ce5Yea9BGIWZVTJIRF+yS909t/mr2JLBNXPCIqQ4jr7EbOJs+BXkKdLWTjt4st/XMkfftgOE1PpIZOFkxyU/G5en9lSGGcqG0obhfOMCnqUQd86fo3iV5meko4vPaaKvLNoUIz4"
+      "sealed": "moAvLUf9EHY+r1CPf5m+gz1W1We05Rt0LKwKi+fWBA0clB+IkL/xYOls2fUOu/MiPu29HCbdjOFTxSa5Eoz57yuuPpppXC178ZiS6FpHfmiRPmqOzUbqY9aG85x5plq/oU8fUbjjXsTKTJnwdAGiGbiFa9uV5iZWq4ey8Bgi3lhklys4Palf/1/MJ1lsDR7p/bTQB5O9wANkhRReKtfxG6rW6fQYJJpvFa0JLnLw+ky7uN1IWzzEnlaL3u4QbSs/ajohp48kOj5dE4wwqUbssnyIEnVlPrBQlSVfpcMgw4nJwSA0Dso1TxHuL42YGzOa5LYTjbIubzThenEhV4dW/65tVcGUefdWT+hBqaPhv2g4IwY+nPOnyO91heFHT42YVOrlNoSp4ubjkA7EQev4Pn9/mSnMpTD1uKk2PT/7ZNswlE75H/JV5WWDv3yeTKaJTbiX3L/1JqPVeg+oz6aQTJkhcH903DEB5jOOTckyMHx2SGCYb5UCesT7GRVKecXv4eTDu/LOcK+YPSNiuw1fszmQwsxGEqO167RALNQpmv4mxbnw3zVrLDTMxu1eFHyFii+DpCwqiwwhIrQRBbBaFMmOstbVxU7DLME+0WJWOnD/DO3vGlKpqNYWIfv/wAWqZfIpTSU/xhce2aBkbwgUWSZL1QrIwgWXIDsBH2Qfj3Wd7SCmTQgO92mrB/y52f4PqWscphd9Gc3InKKM"
     },
     "ext:6447811237": {
       "name": "Pol",
