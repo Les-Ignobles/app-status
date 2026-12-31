@@ -40,7 +40,7 @@
       },
       "pending": {
         "version": "2.5.0",
-        "build": null,
+        "build": "53",
         "state": "PREPARE_FOR_SUBMISSION"
       },
       "testflight": {
